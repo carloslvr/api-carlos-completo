@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS hotel_pet
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE hotel_pet;
+
+CREATE TABLE IF NOT EXISTS tutores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    especie VARCHAR(50) NOT NULL,
+    tutorId INT NOT NULL,
+    CONSTRAINT fk_pet_tutor
+        FOREIGN KEY (tutorId)
+        REFERENCES tutores(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
