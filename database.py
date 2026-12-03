@@ -5,7 +5,6 @@ import mysql.connector
 from dotenv import load_dotenv
 
 
-# Carrega as configurações que ficam ao lado deste arquivo.
 load_dotenv(Path(__file__).with_name(".env"))
 
 
@@ -25,7 +24,6 @@ def executar_sql(comando, valores=()):
         cursor = conexao.cursor(dictionary=True)
         cursor.execute(comando, valores)
 
-        # SELECT possui linhas para leitura; comandos de alteração precisam commit.
         if cursor.with_rows:
             return cursor.fetchall()
 
